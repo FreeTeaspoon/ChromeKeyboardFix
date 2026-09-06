@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default LSPosed scope. Chrome channels share the same omnibox code. -->
+    <string-array name="xposed_scope">
+        <item>com.android.chrome</item>
+        <item>com.chrome.beta</item>
+        <item>com.chrome.dev</item>
+        <item>com.chrome.canary</item>
+    </string-array>
+</resources>

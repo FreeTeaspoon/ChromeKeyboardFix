@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Chrome Keyboard Fix</string>
+    <string name="xposed_description">Stops Chrome dismissing the keyboard on the new tab page when GKD\'s accessibility service is enabled. Hides GKD\'s CAN_PERFORM_GESTURES capability from Chrome only.</string>
+</resources>
