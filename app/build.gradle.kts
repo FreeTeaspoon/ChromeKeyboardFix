@@ -2,6 +2,11 @@ plugins {
     id("com.android.application")
 }
 
+// Release signing comes from ~/.gradle/gradle.properties (CHROMEKEYBOARDFIX_* keys).
+// Falls back to the debug key when they are absent so anyone can build.
+val releaseStoreFile = providers.gradleProperty("CHROMEKEYBOARDFIX_STORE_FILE").orNull
+val hasReleaseKey = releaseStoreFile != null && file(releaseStoreFile).exists()
+
 android {
     namespace = "dev.freeteaspoon.chromekeyboardfix"
     compileSdk = 36
@@ -10,15 +15,26 @@ android {
         applicationId = "dev.freeteaspoon.chromekeyboardfix"
         minSdk = 28
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
+    }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            create("release") {
+                storeFile = file(releaseStoreFile!!)
+                storePassword = providers.gradleProperty("CHROMEKEYBOARDFIX_STORE_PASSWORD").get()
+                keyAlias = providers.gradleProperty("CHROMEKEYBOARDFIX_KEY_ALIAS").get()
+                keyPassword = providers.gradleProperty("CHROMEKEYBOARDFIX_KEY_PASSWORD").get()
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Personal-use module: sign with the local debug key so reinstalls stay consistent.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (hasReleaseKey) signingConfigs.getByName("release")
+                            else signingConfigs.getByName("debug")
         }
     }
 
